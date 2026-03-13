@@ -1,0 +1,259 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body, #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden; /* evita scroll desnecessário */
+}
+
+.board-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-color: #2e5e2e; /* verde escuro */
+    overflow: hidden;
+}
+
+/* Botão flutuante do menu */
+.menu-toggle {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 200;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #d4a76a;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.menu-toggle:hover {
+    background-color: #b8864b;
+}
+
+/* Toolbar flutuante */
+.board-toolbar {
+    position: absolute;
+    top: 80px;
+    left: 20px;
+    z-index: 150;
+    background: #1e3a1e;
+    padding: 1rem;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    border: 2px solid #8b5a2b;
+}
+
+.btn {
+    background: #d4a76a;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #1e3a1e;
+    text-align: center;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.btn:hover {
+    background: #b8864b;
+    transform: scale(1.02);
+}
+
+/* Quadro principal */
+.board {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background-color: #2b5e2b;
+    background-image:
+            linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+    border: 8px solid #5a3e1b;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+/* Alça de arrasto */
+.drag-handle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: move;
+    z-index: 100;
+    border-radius: 0 0 4px 0;
+    user-select: none;
+}
+
+.drag-handle:hover {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+/* Botão deletar */
+.delete-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 0, 0, 0.8);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 110;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.delete-btn:hover {
+    background: rgba(200, 0, 0, 1);
+}
+
+/* Estilo para imagens dentro do Rnd */
+.board-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none; /* permite arrastar pela alça */
+}
+
+/* Estilo para anotações */
+.board-note {
+    width: 100%;
+    height: 100%;
+    background-color: #e3e3e3;
+    border: 2px solid #d4a76a;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    padding: 12px;
+    overflow: auto;
+    font-family: 'Arial', sans-serif;
+    color: #000;
+}
+
+.note-text {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* Modal overlay */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #1e3a1e;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    border: 3px solid #8b5a2b;
+    color: #ffffff;
+}
+
+.modal-content h3 {
+    margin-bottom: 1rem;
+    color: #d4a76a;
+}
+
+/* Estilo para AREA DE TEXTO DO CRIAR ANOTACOES */
+.modal-content textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 4px;
+    border: 1px solid #8b5a2b;
+    background: #434040;
+    font-family: inherit;
+    resize: vertical;
+    margin-bottom: 1rem;
+}
+/* Estilo para checkbox */
+.html-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.modal-actions button {
+    background: #d4a76a;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #1e3a1e;
+}
+
+.modal-actions button:hover {
+    background: #b8864b;
+}
+
+/* Responsividade: ajustes para telas pequenas */
+@media (max-width: 600px) {
+    .board-toolbar {
+        left: 10px;
+        top: 70px;
+        padding: 0.8rem;
+    }
+
+    .menu-toggle {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        top: 10px;
+        left: 10px;
+    }
+
+    .btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+    }
+}
